@@ -6,15 +6,21 @@ export default function About() {
   return (
     <section id="about" className={styles.section}>
       <div className="container">
+        <ClipReveal direction="right" className={styles.header}>
+          <span className={styles.kicker}>02 — About</span>
+          <h2 className={styles.sectionTitle}>The person behind the repos.</h2>
+        </ClipReveal>
+
         <div className={styles.grid}>
           <div className={styles.left}>
-            <ClipReveal direction="right" className={styles.header}>
-              <h2 className={styles.kicker}>02 — About</h2>
-            </ClipReveal>
-
             <div className={styles.facts}>
               {FACTS.map((f, i) => (
-                <ClipReveal key={f.label} delay={i * 70} direction="up">
+                <ClipReveal
+                  key={f.label}
+                  delay={i * 70}
+                  direction="up"
+                  className={styles.factCell}
+                >
                   <div className={styles.fact}>
                     <span className={styles.factValue}>{f.value}</span>
                     <span className={styles.factLabel}>{f.label}</span>
@@ -39,29 +45,17 @@ export default function About() {
                 <span className={styles.metaKey}>Contact</span>
                 <a href={PERSON.mailto} className={styles.metaLink}>{PERSON.email}</a>
               </div>
-              <div className={styles.metaRow}>
-                <span className={styles.metaKey}>GitHub</span>
-                <a href={PERSON.github} target="_blank" rel="noopener noreferrer" className={styles.metaLink}>
-                  {PERSON.githubLabel}
-                </a>
-              </div>
-              <div className={styles.metaRow}>
-                <span className={styles.metaKey}>LinkedIn</span>
-                <a href={PERSON.linkedin} target="_blank" rel="noopener noreferrer" className={styles.metaLink}>
-                  {PERSON.linkedinLabel}
-                </a>
-              </div>
-              <div className={styles.metaRow}>
-                <span className={styles.metaKey}>X</span>
-                <a href={PERSON.twitter} target="_blank" rel="noopener noreferrer" className={styles.metaLink}>
-                  x.com/SalarDoesWeb
-                </a>
-              </div>
-              <div className={styles.metaRow}>
-                <span className={styles.metaKey}>Instagram</span>
-                <a href={PERSON.instagram} target="_blank" rel="noopener noreferrer" className={styles.metaLink}>
-                  instagram.com/salardoeswebstuff
-                </a>
+              <div className={styles.socials}>
+                <span className={styles.metaKey}>Elsewhere</span>
+                <div className={styles.socialLinks}>
+                  <a href={PERSON.github} target="_blank" rel="noopener noreferrer" className={styles.metaLink}>GitHub</a>
+                  <span className={styles.dot} aria-hidden="true">·</span>
+                  <a href={PERSON.linkedin} target="_blank" rel="noopener noreferrer" className={styles.metaLink}>LinkedIn</a>
+                  <span className={styles.dot} aria-hidden="true">·</span>
+                  <a href={PERSON.twitter} target="_blank" rel="noopener noreferrer" className={styles.metaLink}>X</a>
+                  <span className={styles.dot} aria-hidden="true">·</span>
+                  <a href={PERSON.instagram} target="_blank" rel="noopener noreferrer" className={styles.metaLink}>Instagram</a>
+                </div>
               </div>
             </ClipReveal>
           </div>

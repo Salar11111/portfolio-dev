@@ -33,11 +33,13 @@
   grid-template-columns: 1fr auto;
   gap: 2rem;
   align-items: start;
-  padding-block: 1.7rem;
+  padding: 1.7rem 1.25rem 1.7rem clamp(1.4rem, 3vw, 2.25rem);
   border-bottom: 1px solid var(--rule);
   position: relative;
+  transition: background var(--mid);
 }
 
+/* Gold indicator lives in the left gutter, separated from the copy. */
 .row::before {
   content: '';
   position: absolute;
@@ -48,6 +50,8 @@
   background: var(--gold);
   transition: height var(--mid);
 }
+
+.row:hover { background: var(--surface); }
 .row:hover::before { height: 100%; }
 
 .role {
@@ -81,9 +85,17 @@
   color: var(--paper-mute);
   padding-top: 0.55rem;
   white-space: nowrap;
+  transition: color var(--fast);
 }
 
+.row:hover .years { color: var(--paper-dim); }
+
 @media (max-width: 640px) {
-  .row { grid-template-columns: 1fr; gap: 0.6rem; }
+  .row {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+    padding-left: 1.1rem;
+    padding-right: 0.75rem;
+  }
   .years { padding-top: 0; }
 }
