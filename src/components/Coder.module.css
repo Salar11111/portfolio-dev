@@ -1,0 +1,158 @@
+.wrap {
+  position: absolute;
+  z-index: -1;
+  top: 32%;
+  right: clamp(1.25rem, 5vw, 4rem);
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  pointer-events: none;
+  opacity: 0.9;
+  animation: drift 18s ease-in-out infinite;
+}
+
+.scene {
+  display: block;
+  width: min(230px, 22vw);
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 12px rgba(196, 165, 116, 0.14));
+  transition: filter 0.5s ease;
+}
+
+.wrap:has(.email:hover) .scene,
+.wrap:has(.email:focus-visible) .scene {
+  filter: drop-shadow(0 0 18px rgba(196, 165, 116, 0.34)) brightness(1.12);
+}
+
+.email {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+  padding: 0.4rem 0.7rem;
+  font-family: var(--body);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  color: var(--paper-dim);
+  background: rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(196, 165, 116, 0.22);
+  pointer-events: auto;
+  transition: color var(--fast), border-color var(--fast), background var(--fast);
+}
+.email:hover,
+.email:focus-visible {
+  color: var(--gold);
+  border-color: rgba(196, 165, 116, 0.65);
+  background: rgba(0, 0, 0, 0.88);
+}
+
+.bob {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: bob 5.5s ease-in-out infinite;
+}
+
+.arm {
+  transform-box: fill-box;
+  transform-origin: 10% 20%;
+  animation: type 0.36s ease-in-out infinite alternate;
+}
+
+.armDelay {
+  transform-box: fill-box;
+  transform-origin: 90% 20%;
+  animation: type 0.36s 0.11s ease-in-out infinite alternate;
+}
+
+.caret {
+  animation: blink 1.05s steps(1, end) infinite;
+}
+
+.glow {
+  animation: pulse 4.2s ease-in-out infinite;
+}
+
+.steam {
+  animation: steam 3.2s ease-in-out infinite;
+}
+
+.scan {
+  animation: scan 5.2s linear infinite;
+}
+
+.bitA, .bitB, .bitC {
+  animation: bitFloat 7s ease-in-out infinite;
+}
+.bitB { animation-duration: 8.5s; animation-delay: -2.4s; }
+.bitC { animation-duration: 6.2s; animation-delay: -4.1s; }
+
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(-16px, -20px, 0); }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-1.8px); }
+}
+
+@keyframes type {
+  from { transform: translateY(0); }
+  to   { transform: translateY(2.2px); }
+}
+
+@keyframes blink {
+  0%, 45%  { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.45; }
+  50%      { opacity: 0.9; }
+}
+
+@keyframes steam {
+  0%, 100% { opacity: 0.15; transform: translateY(0); }
+  50%      { opacity: 0.65; transform: translateY(-2px); }
+}
+
+@keyframes scan {
+  0%   { opacity: 0; transform: translateY(0); }
+  12%  { opacity: 0.7; }
+  85%  { opacity: 0.35; }
+  100% { opacity: 0; transform: translateY(52px); }
+}
+
+@keyframes bitFloat {
+  0%, 100% { opacity: 0.25; transform: translateY(0); }
+  50%      { opacity: 0.75; transform: translateY(-9px); }
+}
+
+@media (max-width: 800px) {
+  .wrap {
+    top: auto;
+    bottom: 4.5rem;
+    right: 1rem;
+    width: max-content;
+    opacity: 0.75;
+  }
+  .scene { width: 150px; }
+  .email { font-size: 0.6rem; padding: 0.3rem 0.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrap,
+  .bob,
+  .arm,
+  .armDelay,
+  .caret,
+  .glow,
+  .steam,
+  .scan,
+  .bitA,
+  .bitB,
+  .bitC {
+    animation: none;
+  }
+}

@@ -1,0 +1,378 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap');
+
+/* The gate is transparent so the shared starfield shows through the door itself,
+   and stays identical when the door opens onto the main page. */
+.gate {
+  --seal: min(600px, 78vw, 76vh);
+  --rail: 34px;
+  --seam: 12px;
+  --metal: linear-gradient(
+    135deg,
+    #3a2712 0%, #9b7640 14%, #dfc28a 28%, #6e5025 44%,
+    #2e1f0e 56%, #c4a574 72%, #e5c992 84%, #4a3417 100%
+  );
+  --edge: #231709;
+  --lip: rgba(240, 216, 166, 0.5);
+  --notch: rgba(35, 22, 8, 0.6);
+  --engrave: #251708;
+  --engrave-hi: rgba(248, 230, 188, 0.42);
+  position: fixed;
+  inset: 0;
+  z-index: 800;
+  overflow: hidden;
+  background: transparent;
+  pointer-events: none;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  perspective: 1800px;
+  pointer-events: auto;
+  transition: opacity 0.45s 1.05s ease;
+}
+
+.opening .stage {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.leaf {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 1.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.left {
+  left: 0;
+  transform-origin: left center;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.36), rgba(0, 0, 0, 0.1));
+}
+
+.right {
+  right: 0;
+  transform-origin: right center;
+  background: linear-gradient(270deg, rgba(0, 0, 0, 0.36), rgba(0, 0, 0, 0.1));
+}
+
+.leaf::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  box-shadow: inset 0 0 110px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+.opening .left { transform: rotateY(-82deg); }
+.opening .right { transform: rotateY(82deg); }
+
+/* Cast-gold / bronze rails built into each leaf */
+.topRail,
+.bottomRail,
+.sideRail,
+.seamCenter,
+.cornerPlate {
+  position: absolute;
+  z-index: 3;
+  background: var(--metal);
+  box-shadow:
+    inset 0 0 0 1px var(--lip),
+    inset 0 0 18px rgba(0, 0, 0, 0.4),
+    0 0 22px rgba(0, 0, 0, 0.75);
+}
+
+.topRail,
+.bottomRail {
+  left: 0;
+  right: 0;
+  height: var(--rail);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.topRail {
+  top: 0;
+  border-bottom: 2px solid var(--edge);
+}
+
+.bottomRail {
+  bottom: 0;
+  border-top: 2px solid var(--edge);
+}
+
+.topRail::before,
+.bottomRail::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--notch) 0 2px, transparent 2px 10px);
+  opacity: 0.6;
+}
+.topRail::before { bottom: 3px; }
+.bottomRail::before { top: 3px; }
+
+.railText {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 100%;
+  padding-inline: 0.6rem;
+  color: var(--engrave);
+  text-shadow: 0 1px 0 var(--engrave-hi), 0 -1px 0 rgba(0, 0, 0, 0.45);
+}
+
+.left .railText { margin-inline-start: auto; padding-inline-end: 1rem; }
+.right .railText { margin-inline-end: auto; padding-inline-start: 1rem; }
+
+.inscription {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.script {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
+
+.urdu {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.sideRail {
+  top: 0;
+  bottom: 0;
+  width: var(--rail);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.left .sideRail { left: 0; border-right: 2px solid var(--edge); }
+.right .sideRail { right: 0; border-left: 2px solid var(--edge); }
+
+.sideRail::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  width: 2px;
+  background: repeating-linear-gradient(180deg, var(--notch) 0 2px, transparent 2px 10px);
+  opacity: 0.6;
+}
+.left .sideRail::after { right: 3px; }
+.right .sideRail::after { left: 3px; }
+
+.stileText {
+  writing-mode: vertical-rl;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.26em;
+  white-space: nowrap;
+  color: var(--engrave);
+  text-shadow: 0 1px 0 var(--engrave-hi);
+}
+.left .stileText { transform: rotate(180deg); }
+
+/* Central metal bar sits behind both leaves so the inlaid seal is never cut through. */
+.seamCenter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  z-index: 0;
+  width: var(--seam);
+  transform: translateX(-50%);
+  border-left: 1px solid var(--lip);
+  border-right: 1px solid var(--edge);
+  transition: opacity 0.28s ease;
+}
+.opening .seamCenter { opacity: 0; }
+
+.seamCenter::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(180deg, transparent 0 44px, var(--notch) 44px 46px);
+  opacity: 0.7;
+}
+
+.cornerPlate {
+  width: calc(var(--rail) + 12px);
+  height: calc(var(--rail) + 12px);
+  border: 1px solid var(--edge);
+  box-shadow: inset 0 0 0 2px var(--lip), 0 0 14px rgba(0, 0, 0, 0.8);
+}
+.left .cornerPlate { left: 0; }
+.right .cornerPlate { right: 0; }
+.cornerTop { top: 0; }
+.cornerBottom { bottom: 0; }
+
+.cornerPlate::after {
+  content: '';
+  position: absolute;
+  inset: 30%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f3dfae, #4a3417 75%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* Inner moulding lines around the starry panel */
+.innerLip {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--rail) + 8px);
+  bottom: calc(var(--rail) + 8px);
+  border: 1px solid rgba(196, 165, 116, 0.28);
+  pointer-events: none;
+}
+.left .innerLip { left: calc(var(--rail) + 8px); right: calc(var(--seam) + 8px); }
+.right .innerLip { right: calc(var(--rail) + 8px); left: calc(var(--seam) + 8px); }
+
+.innerLip::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(196, 165, 116, 0.1);
+}
+
+/* Recessed circular seat for the central medallion */
+.recess {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  width: calc(var(--seal) * 0.47);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(196, 165, 116, 0.16);
+  box-shadow: 0 0 0 12px rgba(0, 0, 0, 0.22), inset 0 0 50px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
+.recessLeft {
+  right: 0;
+  transform: translate(50%, -50%);
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-right: 0;
+}
+
+.recessRight {
+  left: 0;
+  transform: translate(-50%, -50%);
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-left: 0;
+}
+
+/* One emblem, rendered twice and clipped by each leaf so the seal is inlaid
+   in the door and splits along the seam as the leaves swing open. */
+.sealHalf {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  width: var(--seal);
+  aspect-ratio: 1;
+  pointer-events: none;
+  transition: filter 0.45s ease;
+}
+
+.sealLeft { right: 0; transform: translate(50%, -50%); }
+.sealRight { left: 0; transform: translate(-50%, -50%); }
+
+.sealArt {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.armed .sealArt {
+  filter: drop-shadow(0 0 14px rgba(196, 165, 116, 0.38)) brightness(1.12);
+}
+
+.armed .railText { filter: brightness(1.18); }
+
+/* Invisible hit area over the inlaid seal */
+.sealButton {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 4;
+  width: var(--seal);
+  height: var(--seal);
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.sealButton:disabled { cursor: default; }
+
+.sealButton:focus-visible {
+  outline: 1px solid rgba(232, 215, 168, 0.8);
+  outline-offset: 8px;
+}
+
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--rail) + 14px);
+  z-index: 3;
+  transform: translateX(-50%);
+  margin: 0;
+  font-size: 0.62rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(196, 165, 116, 0.7);
+  background: rgba(0, 0, 0, 0.82);
+  padding: 4px 14px;
+  border: 1px solid rgba(196, 165, 116, 0.16);
+  transition: opacity 0.3s ease;
+}
+
+.armed .hint { color: rgba(232, 215, 168, 0.9); }
+.opening .hint { opacity: 0; }
+
+.srName {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+@media (max-width: 700px) {
+  .gate { --rail: 24px; --seam: 8px; }
+  .script, .urdu { display: none; }
+  .inscription { font-size: 0.5rem; letter-spacing: 0.14em; }
+  .stileText { font-size: 0.45rem; letter-spacing: 0.18em; }
+  .cornerPlate { width: calc(var(--rail) + 6px); height: calc(var(--rail) + 6px); }
+  .hint { font-size: 0.55rem; letter-spacing: 0.18em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf,
+  .stage,
+  .opening .leaf {
+    animation: none;
+    transition: none;
+  }
+}

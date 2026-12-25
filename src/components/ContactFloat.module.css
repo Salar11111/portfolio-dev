@@ -1,0 +1,110 @@
+.wrap {
+  position: absolute;
+  z-index: -1;
+  top: 6%;
+  right: clamp(1rem, 5vw, 4rem);
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  pointer-events: none;
+  opacity: 0.9;
+  animation: drift 20s ease-in-out infinite;
+}
+
+.scene {
+  display: block;
+  width: min(240px, 23vw);
+  height: auto;
+  filter: drop-shadow(0 0 12px rgba(196, 165, 116, 0.14));
+}
+
+.glow { animation: pulse 4s ease-in-out infinite; }
+.bob {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: bob 5s ease-in-out infinite;
+}
+.arm {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  animation: reach 3.4s ease-in-out infinite;
+}
+.plane {
+  transform-box: fill-box;
+  transform-origin: 20% 80%;
+  animation: glide 4.2s ease-in-out infinite;
+}
+.card {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: bob 6.2s -2s ease-in-out infinite;
+}
+.signal { animation: signal 3s ease-in-out infinite; }
+.caret { animation: blink 1.05s steps(1, end) infinite; }
+.bitA, .bitB, .bitC { animation: bitFloat 7s ease-in-out infinite; }
+.bitB { animation-duration: 8.5s; animation-delay: -2.4s; }
+.bitC { animation-duration: 6.2s; animation-delay: -4.1s; }
+
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(14px, -22px, 0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.45; }
+  50%      { opacity: 0.9; }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-2.5px); }
+}
+
+@keyframes reach {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(-3deg); }
+}
+
+@keyframes glide {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50%      { transform: translate(4px, -4px) rotate(-2deg); }
+}
+
+@keyframes signal {
+  0%, 100% { opacity: 0.35; transform: translateX(0); }
+  50%      { opacity: 1; transform: translateX(2px); }
+}
+
+@keyframes blink {
+  0%, 45%  { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes bitFloat {
+  0%, 100% { opacity: 0.25; transform: translateY(0); }
+  50%      { opacity: 0.75; transform: translateY(-9px); }
+}
+
+@media (max-width: 800px) {
+  .wrap {
+    top: 4rem;
+    right: 1rem;
+    opacity: 0.5;
+  }
+  .scene { width: 150px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrap,
+  .glow,
+  .bob,
+  .arm,
+  .plane,
+  .card,
+  .signal,
+  .caret,
+  .bitA,
+  .bitB,
+  .bitC {
+    animation: none;
+  }
+}
