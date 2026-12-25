@@ -1,4 +1,4 @@
-# Dev Portfolio v2 — Next.js 16
+# Dev Portfolio — Next.js 16
 
 Editorial dark portfolio for M. Abu Bakar Salar. Pure black + off-white + muted gold, Instrument Serif + DM Sans, with a gold-on-black door intro.
 
