@@ -2,77 +2,75 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { PROJECTS } from '@/lib/data';
+import { PERSON, PROJECTS, type Project } from '@/lib/data';
 import ClipReveal from './ClipReveal';
+import SectionKicker from './SectionKicker';
 import styles from './Projects.module.css';
 
 const featured = PROJECTS[0];
 const rest = PROJECTS.slice(1);
 
+function projectMail(title: string) {
+  return `${PERSON.mailto}?subject=${encodeURIComponent(`About ${title}`)}`;
+}
+
 export default function Projects() {
   const [open, setOpen] = useState<string | null>(null);
+
+  function openProject(id: string) {
+    setOpen(id);
+    window.requestAnimationFrame(() => {
+      document.getElementById(`proj-row-${id}`)?.scrollIntoView({ block: 'nearest' });
+    });
+  }
 
   return (
     <section id="projects" className={styles.section}>
       <div className="container">
         <ClipReveal direction="right" className={styles.header}>
-          <span className={styles.kicker}>01 — Selected work</span>
+          <SectionKicker>Selected work</SectionKicker>
           <h2 className={styles.sectionTitle}>Work that holds up.</h2>
         </ClipReveal>
 
         <ClipReveal direction="up">
           <div className={styles.featurePad}>
-          <article className={styles.feature}>
-            <div className={styles.frame} style={{ background: featured.accent }}>
-              <div className={styles.chrome}>
-                <span className={styles.dots} aria-hidden>
-                  <i /><i /><i />
-                </span>
-                <span className={styles.chromeLabel}>{featured.title.toLowerCase()}</span>
-              </div>
-              <div className={styles.stage}>
-                <Image
-                  src="/projects/harbor-school.png"
-                  alt="Harbor School management suite landing page"
-                  fill
-                  sizes="(max-width: 900px) 92vw, 55vw"
-                  className={styles.screenshot}
-                  priority
-                />
-              </div>
-            </div>
+            <article className={styles.feature} id="proj-row-01">
+              <ProjectFrame project={featured} priority />
 
-            <div className={styles.featureCopy}>
-              <p className={styles.featureMeta}>
-                <span>{featured.year}</span>
-                <span className={styles.sep} aria-hidden>·</span>
-                <span>{featured.role}</span>
-              </p>
-              <h3 className={styles.featureTitle}>{featured.title}</h3>
-              <p className={styles.featureSub}>{featured.subtitle}</p>
-              <p className={styles.featureDesc}>{featured.description}</p>
-              <p className={styles.outcome}>{featured.outcome}</p>
-              <div className={styles.rowLinks}>
-                <a href={featured.github} target="_blank" rel="noopener noreferrer" className={styles.link}>
-                  <GitHubIcon /> Source
-                </a>
-                {featured.live ? (
-                  <a href={featured.live} target="_blank" rel="noopener noreferrer" className={styles.linkPrimary}>
-                    Live project <ExternalIcon />
+              <div className={styles.featureCopy}>
+                <p className={styles.featureMeta}>
+                  <span>{featured.year}</span>
+                  <span className={styles.sep} aria-hidden>·</span>
+                  <span>{featured.role}</span>
+                </p>
+                <h3 className={styles.featureTitle}>{featured.title}</h3>
+                <p className={styles.featureSub}>{featured.subtitle}</p>
+                <p className={styles.outcome}>{featured.outcome}</p>
+                <ProjectActions project={featured} />
+                <p className={styles.featureDesc}>{featured.description}</p>
+                {featured.liveNote ? <p className={styles.liveNote}>{featured.liveNote}</p> : null}
+                <TagList tags={featured.tags} />
+                <ShotRow shots={featured.shots} />
+                <div className={styles.rowFollow}>
+                  <a href={projectMail(featured.title)} className={styles.link}>
+                    Ask about {featured.title}
                   </a>
-                ) : null}
+                  <button type="button" className={styles.nextBtn} onClick={() => openProject(rest[0].id)}>
+                    Next: {rest[0].title}
+                  </button>
+                </div>
               </div>
-            </div>
-          </article>
+            </article>
           </div>
         </ClipReveal>
 
         <div className={styles.list}>
           {rest.map((p, i) => {
             const isOpen = open === p.id;
+            const next = rest[i + 1] ?? PROJECTS[0];
             return (
               <ClipReveal key={p.id} delay={i * 50} direction="up">
-                <div className={`${styles.row} ${isOpen ? styles.rowOpen : ''}`}>
+                <div id={`proj-row-${p.id}`} className={`${styles.row} ${isOpen ? styles.rowOpen : ''}`}>
                   <button
                     className={styles.rowHead}
                     onClick={() => setOpen(isOpen ? null : p.id)}
@@ -83,6 +81,7 @@ export default function Projects() {
                     <span className={styles.rowInfo}>
                       <span className={styles.rowTitle}>{p.title}</span>
                       <span className={styles.rowSub}>{p.subtitle}</span>
+                      <span className={styles.rowOutcome}>{p.outcome}</span>
                     </span>
                     <span className={styles.rowRole}>{p.role}</span>
                     <span className={styles.rowYear}>{p.year}</span>
@@ -98,17 +97,18 @@ export default function Projects() {
                     inert={!isOpen}
                   >
                     <div className={styles.rowBodyInner}>
+                      <ProjectFrame project={p} />
                       <p className={styles.rowDesc}>{p.description}</p>
-                      <p className={styles.outcome}>{p.outcome}</p>
-                      <div className={styles.rowLinks}>
-                        <a href={p.github} target="_blank" rel="noopener noreferrer" className={styles.link}>
-                          <GitHubIcon /> Source
+                      <TagList tags={p.tags} />
+                      <ShotRow shots={p.shots} />
+                      <ProjectActions project={p} />
+                      <div className={styles.rowFollow}>
+                        <a href={projectMail(p.title)} className={styles.link}>
+                          Ask about {p.title}
                         </a>
-                        {p.live ? (
-                          <a href={p.live} target="_blank" rel="noopener noreferrer" className={styles.linkPrimary}>
-                            Live project <ExternalIcon />
-                          </a>
-                        ) : null}
+                        <button type="button" className={styles.nextBtn} onClick={() => openProject(next.id)}>
+                          Next: {next.title}
+                        </button>
                       </div>
                     </div>
                   </div>
@@ -119,6 +119,73 @@ export default function Projects() {
         </div>
       </div>
     </section>
+  );
+}
+
+function ProjectFrame({ project, priority = false }: { project: Project; priority?: boolean }) {
+  return (
+    <div className={styles.frame} style={{ background: project.accent }}>
+      <div className={styles.chrome}>
+        <span className={styles.dots} aria-hidden>
+          <i /><i /><i />
+        </span>
+        <span className={styles.chromeLabel}>{project.title}</span>
+      </div>
+      <div className={styles.stage}>
+        {project.image ? (
+          <Image
+            src={project.image.src}
+            alt={project.image.alt}
+            fill
+            sizes="(max-width: 900px) 92vw, 55vw"
+            className={styles.screenshot}
+            priority={priority}
+          />
+        ) : (
+          <p className={styles.noShot}>No screenshot is published for this repository.</p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function TagList({ tags }: { tags: string[] }) {
+  return (
+    <ul className={styles.tags}>
+      {tags.map((tag) => (
+        <li key={tag}>{tag}</li>
+      ))}
+    </ul>
+  );
+}
+
+function ShotRow({ shots }: { shots?: Project['shots'] }) {
+  if (!shots?.length) return null;
+  return (
+    <div className={styles.shots}>
+      {shots.map((shot) => (
+        <figure key={shot.src} className={styles.shot}>
+          <Image src={shot.src} alt={shot.alt} width={720} height={450} className={styles.shotImg} />
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+function ProjectActions({ project }: { project: Project }) {
+  return (
+    <div className={styles.rowLinks}>
+      <a href={project.github} target="_blank" rel="noopener noreferrer" className={styles.link}>
+        <GitHubIcon /> Source
+      </a>
+      {project.live ? (
+        <a href={project.live} target="_blank" rel="noopener noreferrer" className={styles.linkPrimary}>
+          Live project <ExternalIcon />
+        </a>
+      ) : (
+        <span className={styles.noLive}>No public demo</span>
+      )}
+    </div>
   );
 }
 

@@ -1,5 +1,6 @@
 import { EXPERIENCE } from '@/lib/data';
 import ClipReveal from './ClipReveal';
+import SectionKicker from './SectionKicker';
 import styles from './Experience.module.css';
 
 export default function Experience() {
@@ -7,7 +8,7 @@ export default function Experience() {
     <section id="experience" className={styles.section}>
       <div className="container">
         <ClipReveal direction="right" className={styles.header}>
-          <span className={styles.kicker}>03 — Experience</span>
+          <SectionKicker>Experience</SectionKicker>
           <h2 className={styles.sectionTitle}>Where the work happened.</h2>
         </ClipReveal>
 

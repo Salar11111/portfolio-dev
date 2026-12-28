@@ -4,10 +4,12 @@ import { useEffect, useRef, useState } from 'react';
 import { PERSON } from '@/lib/data';
 import ClipReveal from './ClipReveal';
 import ContactFloat from './ContactFloat';
+import SectionKicker from './SectionKicker';
 import styles from './Contact.module.css';
 
 export default function Contact() {
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'error'>('idle');
+  const [mailHint, setMailHint] = useState(false);
   const timer = useRef<number | null>(null);
 
   useEffect(() => () => {
@@ -17,11 +19,11 @@ export default function Contact() {
   async function copyEmail() {
     try {
       await navigator.clipboard.writeText(PERSON.email);
-      setCopied(true);
+      setCopyState('copied');
       if (timer.current !== null) clearTimeout(timer.current);
-      timer.current = window.setTimeout(() => setCopied(false), 2500);
+      timer.current = window.setTimeout(() => setCopyState('idle'), 2500);
     } catch {
-      setCopied(false);
+      setCopyState('error');
     }
   }
 
@@ -30,19 +32,19 @@ export default function Contact() {
       <ContactFloat />
       <div className="container">
         <ClipReveal direction="right" className={styles.bigCta}>
-          <span className={styles.kicker}>05 — Contact</span>
+          <SectionKicker>Contact</SectionKicker>
           <h2 className={styles.bigHeading}>
-            Let&apos;s build<br />
-            <span className={styles.bigAccent}>something.</span>
+            Open to<br />
+            <span className={styles.bigAccent}>work.</span>
           </h2>
           <p className={styles.bigSub}>
-            Open to freelance, full-time, and interesting side projects.
+            Write about a role-based web app, a dashboard, or a full-time seat.
           </p>
         </ClipReveal>
 
         <div className={styles.grid}>
           <ClipReveal delay={80} direction="up" className={styles.details}>
-            <a href={PERSON.mailto} className={styles.emailLink}>
+            <a href={PERSON.mailto} className={styles.emailLink} onClick={() => setMailHint(true)}>
               {PERSON.email}
             </a>
             <div className={styles.socials}>
@@ -52,10 +54,13 @@ export default function Contact() {
               <a href={PERSON.linkedin} target="_blank" rel="noopener noreferrer" className={styles.social}>
                 <LinkedInIcon /> LinkedIn
               </a>
-              <a href={PERSON.twitter} target="_blank" rel="noopener noreferrer" className={styles.social}>
+            </div>
+            <p className={styles.elsewhereLabel}>Elsewhere</p>
+            <div className={styles.socials}>
+              <a href={PERSON.twitter} target="_blank" rel="noopener noreferrer" className={`${styles.social} ${styles.socialQuiet}`}>
                 <XIcon /> X
               </a>
-              <a href={PERSON.instagram} target="_blank" rel="noopener noreferrer" className={styles.social}>
+              <a href={PERSON.instagram} target="_blank" rel="noopener noreferrer" className={`${styles.social} ${styles.socialQuiet}`}>
                 <InstagramIcon /> Instagram
               </a>
             </div>
@@ -67,15 +72,17 @@ export default function Contact() {
                 The fastest way to reach me is email — it opens straight in your mail app with a prefilled address.
               </p>
               <div className={styles.actions}>
-                <a href={PERSON.mailto} className={styles.ctaButton}>
+                <a href={PERSON.mailto} className={styles.ctaButton} onClick={() => setMailHint(true)}>
                   Write to me <ExternalIcon />
                 </a>
                 <button type="button" onClick={copyEmail} className={styles.copyButton}>
-                  {copied ? 'Copied ✓' : 'Copy address'}
+                  {copyState === 'copied' ? 'Copied ✓' : 'Copy address'}
                 </button>
               </div>
               <p className={styles.status} role="status" aria-live="polite">
-                {copied ? 'Email address copied to clipboard.' : ''}
+                {copyState === 'copied' ? 'Email address copied to clipboard.' : ''}
+                {copyState === 'error' ? 'Could not copy the address. Select it above and copy it yourself.' : ''}
+                {mailHint && copyState === 'idle' ? 'If your mail app did not open, copy the address.' : ''}
               </p>
             </div>
           </ClipReveal>

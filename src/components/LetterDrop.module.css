@@ -19,14 +19,17 @@
 
 .letter {
   display: inline-block;
-  transform: translateY(115%);
+  transform: none;
   transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.letterWait { transform: translateY(115%); }
 .letterIn { transform: translateY(0); }
 
 @media (prefers-reduced-motion: reduce) {
-  .letter {
+  .letter,
+  .letterWait,
+  .letterIn {
     transform: none;
     transition: none;
   }

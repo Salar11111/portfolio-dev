@@ -8,5 +8,9 @@ export const metadata: Metadata = {
 };
 
 export default function EnterPage() {
-  return <DoorGate />;
+  return (
+    <main id="main" tabIndex={-1}>
+      <DoorGate />
+    </main>
+  );
 }

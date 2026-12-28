@@ -8,11 +8,6 @@
   to   { transform: scaleY(1); }
 }
 
-@keyframes glow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(196, 165, 116, 0.45); }
-  50%       { box-shadow: 0 0 0 7px rgba(196, 165, 116, 0); }
-}
-
 @keyframes sheen {
   from { transform: translateX(-130%); }
   to   { transform: translateX(230%); }
@@ -39,6 +34,7 @@
 
 .nameMask {
   position: relative;
+  z-index: 1;
   overflow: hidden;
   margin-bottom: 2rem;
   padding-bottom: 0.7rem;
@@ -76,14 +72,19 @@
   width: min(9rem, 28%);
   height: 1px;
   background: var(--gold);
-  transform: scaleX(0);
+  transform: scaleX(1);
   transform-origin: left;
   transition: transform 0.9s 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.ruleIn { transform: scaleX(1); }
+.armed .rule { transform: scaleX(0); }
+
+.ruleIn,
+.armed .rule.ruleIn { transform: scaleX(1); }
 
 .meta {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -94,6 +95,12 @@
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--paper-mute);
+  opacity: 1;
+}
+
+.armed .meta,
+.armed .bio,
+.armed .ctas {
   opacity: 0;
 }
 
@@ -111,30 +118,38 @@
   height: 6px;
   border-radius: 50%;
   background: var(--gold);
-  animation: glow 2.4s ease-in-out infinite;
 }
 
 .bio {
-  max-width: 36rem;
+  position: relative;
+  z-index: 1;
+  max-width: 22ch;
   margin-bottom: 2.25rem;
-  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
-  font-weight: 300;
-  line-height: 1.65;
-  color: var(--paper-dim);
-  opacity: 0;
+  font-family: var(--display);
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--paper);
+  opacity: 1;
 }
 
 .ctas {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 1.75rem;
-  opacity: 0;
+  opacity: 1;
 }
 
 .reveal { animation: rise 800ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
 .ctaPrimary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: 0.85rem 1.6rem;
   font-size: 0.78rem;
   font-weight: 500;
@@ -147,6 +162,25 @@
 .ctaPrimary:hover {
   background: var(--gold);
   color: var(--ink);
+}
+
+.ctaHire {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.85rem 1.6rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--paper);
+  border: 1px solid rgba(196, 165, 116, 0.55);
+  transition: color var(--fast), border-color var(--fast), background var(--fast);
+}
+.ctaHire:hover {
+  color: var(--ink);
+  background: var(--gold);
+  border-color: var(--gold);
 }
 
 .ctaSecondary {
@@ -194,5 +228,12 @@
 @media (max-width: 600px) {
   .section { justify-content: center; padding-block: 7.5rem 4rem; }
   .scrollLine { display: none; }
-  .meta { letter-spacing: 0.12em; }
+  .meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    letter-spacing: 0.12em;
+  }
+  .dot { display: none; }
+  .bio { line-height: 1.45; }
 }

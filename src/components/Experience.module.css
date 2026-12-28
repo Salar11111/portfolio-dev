@@ -10,14 +10,6 @@
   margin-bottom: 3rem;
 }
 
-.kicker {
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--paper-mute);
-}
-
 .sectionTitle {
   font-family: var(--display);
   font-size: clamp(2.4rem, 5vw, 4rem);
@@ -33,26 +25,25 @@
   grid-template-columns: 1fr auto;
   gap: 2rem;
   align-items: start;
-  padding: 1.7rem 1.25rem 1.7rem clamp(1.4rem, 3vw, 2.25rem);
+  padding-block: 1.7rem;
   border-bottom: 1px solid var(--rule);
   position: relative;
-  transition: background var(--mid);
 }
 
-/* Gold indicator lives in the left gutter, separated from the copy. */
-.row::before {
+.row::after {
   content: '';
   position: absolute;
   left: 0;
-  top: 0;
-  width: 1px;
-  height: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
   background: var(--gold);
-  transition: height var(--mid);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--mid);
+  pointer-events: none;
 }
-
-.row:hover { background: var(--surface); }
-.row:hover::before { height: 100%; }
+.row:hover::after { transform: scaleX(1); }
 
 .role {
   font-family: var(--display);
@@ -60,7 +51,9 @@
   font-weight: 400;
   letter-spacing: -0.02em;
   margin-bottom: 0.3rem;
+  transition: color var(--mid);
 }
+.row:hover .role { color: var(--gold); }
 
 .place {
   font-size: 0.75rem;
@@ -87,15 +80,15 @@
   white-space: nowrap;
   transition: color var(--fast);
 }
-
-.row:hover .years { color: var(--paper-dim); }
+.row:hover .years { color: var(--gold); }
 
 @media (max-width: 640px) {
-  .row {
-    grid-template-columns: 1fr;
-    gap: 0.6rem;
-    padding-left: 1.1rem;
-    padding-right: 0.75rem;
-  }
+  .row { grid-template-columns: 1fr; gap: 0.6rem; }
   .years { padding-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row::after,
+  .role,
+  .years { transition: none; }
 }

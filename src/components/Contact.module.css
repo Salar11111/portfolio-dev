@@ -11,16 +11,6 @@
 
 .bigCta { margin-bottom: 4.5rem; }
 
-.kicker {
-  display: inline-block;
-  margin-bottom: 1.1rem;
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--paper-mute);
-}
-
 .bigHeading {
   font-family: var(--display);
   font-size: clamp(3.4rem, 10vw, 8.2rem);
@@ -57,6 +47,9 @@
 }
 
 .emailLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-family: var(--display);
   font-size: clamp(1.15rem, 1.6vw, 1.45rem);
   color: var(--paper);
@@ -67,6 +60,16 @@
   overflow-wrap: anywhere;
   transition: border-color var(--fast), color var(--fast);
 }
+
+.elsewhereLabel {
+  margin-top: 0.4rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--paper-mute);
+}
+
+.socialQuiet { color: var(--paper-mute); opacity: 0.85; }
 .emailLink:hover { color: var(--gold); border-color: var(--gold); }
 
 .socials { display: flex; flex-direction: column; }
@@ -79,6 +82,7 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--paper-mute);
+  min-height: 44px;
   padding-block: 0.75rem;
   border-bottom: 1px solid var(--rule);
   transition: color var(--fast), padding-left var(--mid);
@@ -109,6 +113,7 @@
 .ctaButton {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
   gap: 0.65rem;
   padding: 0.9rem 1.6rem;
   font-size: 0.75rem;
@@ -122,6 +127,7 @@
 .ctaButton:hover { background: var(--gold); }
 
 .copyButton {
+  min-height: 44px;
   padding: 0.9rem 1.4rem;
   font-size: 0.75rem;
   letter-spacing: 0.14em;

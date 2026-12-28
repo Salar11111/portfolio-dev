@@ -1,0 +1,83 @@
+.main {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding: 7.5rem clamp(1.25rem, 5vw, 4rem) 4.5rem;
+}
+
+.main:focus {
+  outline: none;
+}
+
+.kicker {
+  margin-bottom: 1.1rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--paper-mute);
+}
+
+.title {
+  font-family: var(--display);
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+  color: var(--paper);
+  margin-bottom: 1.4rem;
+  max-width: 12ch;
+}
+
+.copy {
+  max-width: 36rem;
+  margin-bottom: 2.25rem;
+  font-size: 1.05rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--paper-dim);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.85rem 1.6rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: var(--paper);
+  color: var(--ink);
+  transition: background var(--fast), color var(--fast);
+}
+
+.primary:hover {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.92rem;
+  color: var(--paper-dim);
+  border-bottom: 1px solid var(--rule);
+  transition: color var(--fast), border-color var(--fast);
+}
+
+.secondary:hover {
+  color: var(--paper);
+  border-color: var(--gold);
+}
