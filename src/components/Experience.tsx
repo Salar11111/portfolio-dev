@@ -1,5 +1,6 @@
 import { EXPERIENCE } from '@/lib/data';
 import ClipReveal from './ClipReveal';
+import ExperienceFigure from './ExperienceFigure';
 import SectionKicker from './SectionKicker';
 import styles from './Experience.module.css';
 
@@ -7,10 +8,13 @@ export default function Experience() {
   return (
     <section id="experience" className={styles.section}>
       <div className="container">
-        <ClipReveal direction="right" className={styles.header}>
-          <SectionKicker>Experience</SectionKicker>
-          <h2 className={styles.sectionTitle}>Where the work happened.</h2>
-        </ClipReveal>
+        <div className={styles.header}>
+          <ClipReveal direction="right" className={styles.heading}>
+            <SectionKicker>Experience</SectionKicker>
+            <h2 className={styles.sectionTitle}>Where the work happened.</h2>
+          </ClipReveal>
+          <ExperienceFigure />
+        </div>
 
         <div className={styles.list}>
           {EXPERIENCE.map((item, i) => (

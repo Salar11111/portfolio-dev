@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { PERSON, PROJECTS, type Project } from '@/lib/data';
 import ClipReveal from './ClipReveal';
+import ProjectsFigure from './ProjectsFigure';
 import SectionKicker from './SectionKicker';
 import styles from './Projects.module.css';
 
@@ -27,10 +28,13 @@ export default function Projects() {
   return (
     <section id="projects" className={styles.section}>
       <div className="container">
-        <ClipReveal direction="right" className={styles.header}>
-          <SectionKicker>Selected work</SectionKicker>
-          <h2 className={styles.sectionTitle}>Work that holds up.</h2>
-        </ClipReveal>
+        <div className={styles.header}>
+          <ClipReveal direction="right" className={styles.heading}>
+            <SectionKicker>Selected work</SectionKicker>
+            <h2 className={styles.sectionTitle}>Work that holds up.</h2>
+          </ClipReveal>
+          <ProjectsFigure />
+        </div>
 
         <ClipReveal direction="up">
           <div className={styles.featurePad}>

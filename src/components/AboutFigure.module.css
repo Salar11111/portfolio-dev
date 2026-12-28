@@ -1,0 +1,104 @@
+.wrap {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  width: min(280px, 100%);
+  pointer-events: none;
+  opacity: 0.9;
+  animation: drift 18s ease-in-out infinite;
+}
+
+.scene {
+  display: block;
+  width: min(260px, 100%);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 12px rgba(196, 165, 116, 0.14));
+}
+
+.glow { animation: pulse 4.4s ease-in-out infinite; }
+
+.bob {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: bob 5.6s ease-in-out infinite;
+}
+
+.arm {
+  transform-box: fill-box;
+  transform-origin: 0% 80%;
+  animation: reach 4.8s ease-in-out infinite;
+}
+
+.card {
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+  animation: slot 4.8s ease-in-out infinite;
+}
+
+.lane {
+  fill: none;
+  stroke: rgba(196, 165, 116, 0.35);
+  stroke-width: 1.1;
+  animation: lane 4.8s ease-in-out infinite;
+}
+
+.lane:nth-child(2) { animation-delay: -1.2s; }
+.lane:nth-child(3) { animation-delay: -2.4s; }
+.lane:nth-child(4) { animation-delay: -3.6s; }
+
+.bitA, .bitB, .bitC { animation: bitFloat 7s ease-in-out infinite; }
+.bitB { animation-duration: 8.5s; animation-delay: -2.4s; }
+.bitC { animation-duration: 6.2s; animation-delay: -4.1s; }
+
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(8px, -12px, 0); }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-2px); }
+}
+
+@keyframes reach {
+  0%, 18%  { transform: rotate(7deg); }
+  42%, 72% { transform: rotate(-4deg); }
+  100%     { transform: rotate(7deg); }
+}
+
+@keyframes slot {
+  0%, 16%  { transform: translate(-34px, 16px); opacity: 0.35; }
+  42%, 70% { transform: translate(0, 0); opacity: 1; }
+  100%     { transform: translate(-34px, 16px); opacity: 0.35; }
+}
+
+@keyframes lane {
+  0%, 100% { stroke: rgba(196, 165, 116, 0.28); }
+  42%, 58% { stroke: rgba(196, 165, 116, 0.9); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.45; }
+  50%      { opacity: 0.9; }
+}
+
+@keyframes bitFloat {
+  0%, 100% { opacity: 0.25; transform: translateY(0); }
+  50%      { opacity: 0.75; transform: translateY(-8px); }
+}
+
+@media (max-width: 860px) {
+  .wrap { margin-top: 1.5rem; }
+  .scene { width: min(210px, 70%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrap,
+  .glow,
+  .bob,
+  .arm,
+  .card,
+  .lane,
+  .bitA,
+  .bitB,
+  .bitC { animation: none; }
+}

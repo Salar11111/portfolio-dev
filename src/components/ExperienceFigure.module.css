@@ -1,0 +1,107 @@
+.wrap {
+  position: relative;
+  flex: 0 0 auto;
+  width: min(230px, 30vw);
+  margin-bottom: 0.1rem;
+  pointer-events: none;
+  opacity: 0.9;
+  animation: drift 17s ease-in-out infinite;
+}
+
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 12px rgba(196, 165, 116, 0.14));
+}
+
+.glow { animation: pulse 4.8s ease-in-out infinite; }
+
+.bob {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: bob 5.4s ease-in-out infinite;
+}
+
+.step {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: step 1.8s ease-in-out infinite;
+}
+
+.bead {
+  offset-path: path('M78 108 C 112 108, 118 52, 154 52 S 196 108, 228 78');
+  offset-rotate: 0deg;
+  animation: travel 5.6s ease-in-out infinite;
+}
+
+.stop {
+  fill: #050505;
+  stroke: rgba(196, 165, 116, 0.45);
+  stroke-width: 1.2;
+  animation: stop 5.6s ease-in-out infinite;
+}
+
+.stopB { animation-delay: -1.8s; }
+.stopC { animation-delay: -3.6s; }
+
+.bitA, .bitB { animation: bitFloat 7s ease-in-out infinite; }
+.bitB { animation-duration: 8.4s; animation-delay: -2.6s; }
+
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(-8px, -7px, 0); }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-2px); }
+}
+
+@keyframes step {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(1.5px); }
+}
+
+@keyframes travel {
+  0%   { offset-distance: 0%; opacity: 0.35; }
+  12%  { opacity: 1; }
+  88%  { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0.2; }
+}
+
+@keyframes stop {
+  0%, 100% { stroke: rgba(196, 165, 116, 0.35); }
+  40%, 55% { stroke: rgba(196, 165, 116, 0.95); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; }
+  50%      { opacity: 0.85; }
+}
+
+@keyframes bitFloat {
+  0%, 100% { opacity: 0.25; transform: translateY(0); }
+  50%      { opacity: 0.7; transform: translateY(-6px); }
+}
+
+@media (max-width: 860px) {
+  .wrap { width: 156px; opacity: 0.72; }
+}
+
+@media (max-width: 640px) {
+  .wrap { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrap,
+  .glow,
+  .bob,
+  .step,
+  .bead,
+  .stop,
+  .bitA,
+  .bitB { animation: none; }
+  .bead { offset-distance: 55%; }
+}

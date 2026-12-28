@@ -37,7 +37,7 @@ body { min-height: 100svh; }
 }
 
 html[data-arrival='in'] .site {
-  animation: siteArrive 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: siteArrive 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes siteArrive {

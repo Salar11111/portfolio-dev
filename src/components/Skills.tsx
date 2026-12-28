@@ -1,16 +1,20 @@
 import { SKILLS } from '@/lib/data';
 import ClipReveal from './ClipReveal';
 import SectionKicker from './SectionKicker';
+import SkillsFigure from './SkillsFigure';
 import styles from './Skills.module.css';
 
 export default function Skills() {
   return (
     <section id="skills" className={styles.section}>
       <div className="container">
-        <ClipReveal direction="right" className={styles.header}>
-          <SectionKicker>Skills</SectionKicker>
-          <h2 className={styles.sectionTitle}>The tools I reach for.</h2>
-        </ClipReveal>
+        <div className={styles.header}>
+          <ClipReveal direction="right" className={styles.heading}>
+            <SectionKicker>Skills</SectionKicker>
+            <h2 className={styles.sectionTitle}>The tools I reach for.</h2>
+          </ClipReveal>
+          <SkillsFigure />
+        </div>
 
         <div className={styles.groups}>
           {SKILLS.map((g, i) => (

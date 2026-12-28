@@ -1,0 +1,104 @@
+.wrap {
+  position: relative;
+  flex: 0 0 auto;
+  width: min(230px, 30vw);
+  margin-bottom: 0.15rem;
+  pointer-events: none;
+  opacity: 0.9;
+  animation: drift 16s ease-in-out infinite;
+}
+
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 12px rgba(196, 165, 116, 0.14));
+}
+
+.glow { animation: pulse 4.6s ease-in-out infinite; }
+
+.bob {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: bob 5.5s ease-in-out infinite;
+}
+
+.arm {
+  transform-box: fill-box;
+  transform-origin: 0% 80%;
+  animation: hold 4.2s ease-in-out infinite;
+}
+
+.frame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: lift 4.2s ease-in-out infinite;
+}
+
+.shelf { animation: settle 4.2s ease-in-out infinite; }
+
+.caret { animation: blink 1.05s steps(1, end) infinite; }
+
+.bitA, .bitB { animation: bitFloat 7s ease-in-out infinite; }
+.bitB { animation-duration: 8.2s; animation-delay: -2.4s; }
+
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(-8px, -6px, 0); }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-2px); }
+}
+
+@keyframes hold {
+  0%, 100% { transform: rotate(3deg); }
+  50%      { transform: rotate(-2deg); }
+}
+
+@keyframes lift {
+  0%, 100% { transform: translateY(6px); }
+  45%, 70% { transform: translateY(0); }
+}
+
+@keyframes settle {
+  0%, 100% { opacity: 0.45; transform: translateY(2px); }
+  50%      { opacity: 0.9; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; }
+  50%      { opacity: 0.85; }
+}
+
+@keyframes blink {
+  0%, 45% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes bitFloat {
+  0%, 100% { opacity: 0.25; transform: translateY(0); }
+  50%      { opacity: 0.7; transform: translateY(-6px); }
+}
+
+@media (max-width: 860px) {
+  .wrap { width: 150px; opacity: 0.72; }
+}
+
+@media (max-width: 640px) {
+  .wrap { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrap,
+  .glow,
+  .bob,
+  .arm,
+  .frame,
+  .shelf,
+  .caret,
+  .bitA,
+  .bitB { animation: none; }
+}

@@ -12,9 +12,17 @@
 
 .header {
   display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin-bottom: 3rem;
+}
+
+.heading {
+  display: flex;
   flex-direction: column;
   gap: 0.85rem;
-  margin-bottom: 3rem;
+  min-width: min(100%, 16rem);
 }
 
 .sectionTitle {

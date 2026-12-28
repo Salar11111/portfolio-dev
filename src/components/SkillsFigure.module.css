@@ -1,0 +1,87 @@
+.wrap {
+  position: relative;
+  flex: 0 0 auto;
+  width: min(210px, 28vw);
+  margin-bottom: 0.15rem;
+  pointer-events: none;
+  opacity: 0.9;
+  animation: drift 16s ease-in-out infinite;
+}
+
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 12px rgba(196, 165, 116, 0.14));
+}
+
+.glow { animation: pulse 4.6s ease-in-out infinite; }
+
+.arm {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  animation: reach 4.4s ease-in-out infinite;
+}
+
+.toolA, .toolB, .toolC { animation: float 6.5s ease-in-out infinite; }
+.toolB { animation-duration: 7.4s; animation-delay: -2.2s; }
+.toolC { animation-duration: 5.8s; animation-delay: -3.6s; }
+
+.caret { animation: blink 1.05s steps(1, end) infinite; }
+
+.bitA, .bitB { animation: bitFloat 7s ease-in-out infinite; }
+.bitB { animation-duration: 8.2s; animation-delay: -2.8s; }
+
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(-10px, -8px, 0); }
+}
+
+@keyframes reach {
+  0%, 100% { transform: rotate(4deg); }
+  45%      { transform: rotate(-6deg) translate(4px, -3px); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); opacity: 0.72; }
+  50%      { transform: translateY(-7px); opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; }
+  50%      { opacity: 0.85; }
+}
+
+@keyframes blink {
+  0%, 45% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes bitFloat {
+  0%, 100% { opacity: 0.25; transform: translateY(0); }
+  50%      { opacity: 0.7; transform: translateY(-6px); }
+}
+
+@media (max-width: 860px) {
+  .wrap {
+    width: 148px;
+    opacity: 0.7;
+  }
+}
+
+@media (max-width: 640px) {
+  .wrap { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrap,
+  .glow,
+  .arm,
+  .toolA,
+  .toolB,
+  .toolC,
+  .caret,
+  .bitA,
+  .bitB { animation: none; }
+}

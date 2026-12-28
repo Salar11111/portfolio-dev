@@ -1,4 +1,5 @@
 import { COURSE, FACTS, PERSON } from '@/lib/data';
+import AboutFigure from './AboutFigure';
 import ClipReveal from './ClipReveal';
 import SectionKicker from './SectionKicker';
 import styles from './About.module.css';
@@ -19,11 +20,14 @@ export default function About() {
         </ClipReveal>
 
         <div className={styles.body}>
-          <ClipReveal direction="up" className={styles.leadWrap}>
-            <p className={styles.lead}>
-              Most of the work is management portals and role-based systems: four-role school and hospital apps, practice dashboards, and workspace-scoped permissions.
-            </p>
-          </ClipReveal>
+          <div className={styles.leadColumn}>
+            <ClipReveal direction="up" className={styles.leadWrap}>
+              <p className={styles.lead}>
+                Most of the work is management portals and role-based systems: four-role school and hospital apps, practice dashboards, and workspace-scoped permissions.
+              </p>
+            </ClipReveal>
+            <AboutFigure />
+          </div>
 
           <div className={styles.detail}>
             <ClipReveal delay={80} direction="up" className={styles.followWrap}>
