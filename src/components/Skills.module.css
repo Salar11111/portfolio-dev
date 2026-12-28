@@ -97,7 +97,7 @@
   letter-spacing: 0.03em;
   color: var(--paper-dim);
   padding: 0.32rem 0.62rem;
-  border: 1px solid rgba(196, 165, 116, 0.28);
+  border: 1px solid var(--rule);
   border-radius: 999px;
 }
 

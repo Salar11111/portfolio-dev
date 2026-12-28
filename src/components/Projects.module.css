@@ -45,7 +45,7 @@
   gap: 0.75rem;
   height: 36px;
   padding-inline: 0.9rem;
-  border-bottom: 1px solid rgba(196, 165, 116, 0.18);
+  border-bottom: 1px solid rgba(240, 237, 232, 0.12);
 }
 
 .dots {
@@ -59,7 +59,7 @@
   background: rgba(240, 237, 232, 0.22);
   display: block;
 }
-.dots i:first-child { background: var(--gold); }
+.dots i:first-child { background: rgba(240, 237, 232, 0.4); }
 
 .chromeLabel {
   font-size: 0.78rem;
@@ -155,7 +155,7 @@
   letter-spacing: 0.03em;
   color: var(--paper-dim);
   padding: 0.28rem 0.58rem;
-  border: 1px solid rgba(196, 165, 116, 0.28);
+  border: 1px solid #2a2622;
 }
 
 .shots {
@@ -229,7 +229,7 @@
   padding: 1.45rem 0.25rem;
   background: none;
   border: none;
-  cursor: pointer;
+  cursor::pointer;
   text-align: left;
   color: inherit;
 }

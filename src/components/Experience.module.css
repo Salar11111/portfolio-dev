@@ -80,7 +80,7 @@
   white-space: nowrap;
   transition: color var(--fast);
 }
-.row:hover .years { color: var(--gold); }
+.row:hover .years { color: var(--paper); }
 
 @media (max-width: 640px) {
   .row { grid-template-columns: 1fr; gap: 0.6rem; }

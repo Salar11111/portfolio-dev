@@ -80,13 +80,13 @@ export default function About() {
         </div>
       </div>
 
-      {/* A slow gold orbit echoing the door seal, behind the text. */}
+      {/* A slow orbit echoing the door seal, behind the text. */}
       <svg className={styles.orbit} viewBox="0 0 180 180" fill="none" aria-hidden="true">
-        <circle cx="90" cy="90" r="68" stroke="rgba(196,165,116,0.28)" strokeWidth="0.9" />
-        <circle cx="90" cy="90" r="52" stroke="rgba(196,165,116,0.16)" strokeWidth="0.8" strokeDasharray="2 7" />
+        <circle cx="90" cy="90" r="68" stroke="rgba(240,237,232,0.16)" strokeWidth="0.9" />
+        <circle cx="90" cy="90" r="52" stroke="rgba(240,237,232,0.10)" strokeWidth="0.8" strokeDasharray="2 7" />
         <g className={styles.bead}>
-          <circle cx="90" cy="22" r="5" fill="#C4A574" />
-          <circle cx="90" cy="22" r="9" stroke="rgba(196,165,116,0.35)" strokeWidth="0.8" />
+          <circle cx="90" cy="22" r="5" fill="rgba(240,237,232,0.55)" />
+          <circle cx="90" cy="22" r="9" stroke="rgba(240,237,232,0.25)" strokeWidth="0.8" />
         </g>
       </svg>
     </section>
