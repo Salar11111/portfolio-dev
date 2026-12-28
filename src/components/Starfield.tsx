@@ -33,6 +33,40 @@ type DriftLogo = {
   dist: number;
 };
 
+type WarpStar = {
+  x: number;
+  y: number;
+  z: number;
+  px: number;
+  py: number;
+  pz: number;
+  r: number;
+  a: number;
+  gold: boolean;
+};
+
+const WARP_Z_NEAR = 14;
+const WARP_Z_FAR = 1500;
+const WARP_STAR_GOLD = 0.14;
+
+function makeWarpStar(halfSpan: number): WarpStar {
+  // Uniform screen-space placement: project a random point inside the frame
+  // out to depth, so the tunnel is evenly populated with no center clumping.
+  const ux = (Math.random() * 2 - 1) * halfSpan;
+  const uy = (Math.random() * 2 - 1) * halfSpan;
+  return {
+    x: (ux * WARP_Z_FAR) / halfSpan,
+    y: (uy * WARP_Z_FAR) / halfSpan,
+    z: WARP_Z_FAR,
+    px: 0,
+    py: 0,
+    pz: WARP_Z_FAR,
+    r: 0.4 + Math.random() * 1.3,
+    a: 0.35 + Math.random() * 0.6,
+    gold: Math.random() < WARP_STAR_GOLD,
+  };
+}
+
 const BITS = ['0', '1', '01', '10', '101', '010'];
 
 function makeStar(w: number, h: number, anywhere: boolean): Star {
@@ -70,13 +104,6 @@ function makeLogo(w: number, h: number, anywhere: boolean, paths: Path2D[]): Dri
   };
 }
 
-function seedPolar(item: { x: number; y: number; ang: number; dist: number }, cx: number, cy: number) {
-  const dx = item.x - cx;
-  const dy = item.y - cy;
-  item.ang = Math.atan2(dy, dx);
-  item.dist = Math.max(3, Math.hypot(dx, dy));
-}
-
 function logoCount(w: number, h: number) {
   return Math.max(5, Math.min(10, Math.round((w * h) / 130000)));
 }
@@ -99,7 +126,7 @@ export default function Starfield() {
     let warping = false;
     let jumpStart = 0;
     let lastWarpNow = 0;
-    let cruiseStars = 0;
+    let warpStars: WarpStar[] = [];
 
     function pickLogoPaths() {
       return logoPaths[Math.floor(Math.random() * logoPaths.length)];
@@ -120,20 +147,24 @@ export default function Starfield() {
     function beginWarp() {
       const w = window.innerWidth;
       const h = window.innerHeight;
-      const cx = w / 2;
-      const cy = h / 2;
       warping = true;
       jumpStart = performance.now();
       lastWarpNow = jumpStart;
-      cruiseStars = stars.length;
-      for (const star of stars) seedPolar(star, cx, cy);
-      for (const logo of logos) seedPolar(logo, cx, cy);
+      const count = Math.max(240, Math.min(520, Math.round((w * h) / 2600)));
+      const halfSpan = Math.hypot(w, h) * 0.52;
+      warpStars = Array.from({ length: count }, () => {
+        const star = makeWarpStar(halfSpan);
+        // Depth-biased: more stars in streak territory, fewer parked far away.
+        star.z = WARP_Z_NEAR + Math.random() ** 1.35 * (WARP_Z_FAR - WARP_Z_NEAR);
+        return star;
+      });
     }
 
     function endWarp() {
       if (!warping) return;
       warping = false;
       jumpStart = 0;
+      warpStars = [];
       resize();
     }
 
@@ -145,104 +176,85 @@ export default function Starfield() {
       const dt = Math.min(2.2, Math.max(0.35, (now - lastWarpNow) / 16.67));
       lastWarpNow = now;
       const t = Math.min(1, (now - jumpStart) / SPACE_JUMP_MS);
-      const rush = t * t * t;
-      const reach = Math.hypot(w, h) * 0.62;
-      const warpStars = Math.max(cruiseStars, Math.min(280, Math.round((w * h) / 4800)));
-      const targetStars = cruiseStars + Math.round((warpStars - cruiseStars) * rush);
-      while (stars.length < targetStars) {
-        const star = makeStar(w, h, true);
-        seedPolar(star, cx, cy);
-        stars.push(star);
-      }
+      // Smoothstep, not t^3: motion is visible from frame one, peaks at the cut.
+      const s = t * t * (3 - 2 * t);
+      const speed = 2.4 + 24 * s;
+      const spin = (0.007 + 0.018 * s) * dt;
+      const sinSpin = Math.sin(spin);
+      const cosSpin = Math.cos(spin);
+      const focal = Math.min(w, h) * 1.05;
+      const margin = 160;
 
       ctx!.clearRect(0, 0, w, h);
-      ctx!.fillStyle = `rgba(0, 0, 0, ${0.06 + rush * 0.28})`;
+      ctx!.fillStyle = `rgba(0, 0, 0, ${0.3 + s * 0.5})`;
       ctx!.fillRect(0, 0, w, h);
 
-      const spin = (0.007 + rush * 0.12) * dt;
+      for (const star of warpStars) {
+        star.px = star.x;
+        star.py = star.y;
+        star.pz = star.z;
+        star.z -= speed * dt;
+        const nx = star.x * cosSpin - star.y * sinSpin;
+        const ny = star.x * sinSpin + star.y * cosSpin;
+        star.x = nx;
+        star.y = ny;
 
-      for (const star of stars) {
-        star.dist += (0.28 + star.dist * 0.01) * (0.16 + rush * 12.4) * dt;
-        star.ang += spin;
-        if (star.dist > reach) {
-          star.ang = Math.random() * Math.PI * 2;
-          star.dist = 4 + Math.random() * 28;
+        // Long exposure: extend the trail to ~2.8 frames of travel.
+        const zTail = star.pz + (star.pz - star.z) * 1.8;
+        const psx = cx + (star.px / zTail) * focal;
+        const psy = cy + (star.py / zTail) * focal;
+        const sx = cx + (star.x / star.z) * focal;
+        const sy = cy + (star.y / star.z) * focal;
+
+        if (star.z <= WARP_Z_NEAR || sx < -margin || sx > w + margin || sy < -margin || sy > h + margin) {
+          const fresh = makeWarpStar(Math.hypot(w, h) * 0.52);
+          star.x = fresh.x;
+          star.y = fresh.y;
+          star.z = WARP_Z_FAR;
+          continue;
         }
-        const x = cx + Math.cos(star.ang) * star.dist;
-        const y = cy + Math.sin(star.ang) * star.dist;
-        const stretch = rush * (16 + star.r * 14 + rush * 130);
-        const alpha = Math.min(0.95, star.a + rush * 0.35);
+
+        const depth = 1 - star.z / WARP_Z_FAR;
+        const alpha = Math.min(0.95, (0.2 + depth) * (star.a + 0.35));
         const color = star.gold
           ? `rgba(196, 165, 116, ${alpha})`
           : `rgba(240, 237, 232, ${alpha})`;
-        if (stretch < 2.2) {
+        const len = Math.hypot(sx - psx, sy - psy);
+
+        if (len < 2.2) {
           ctx!.fillStyle = color;
           ctx!.beginPath();
-          ctx!.arc(x, y, star.r, 0, Math.PI * 2);
+          ctx!.arc(sx, sy, star.r * (0.6 + depth), 0, Math.PI * 2);
           ctx!.fill();
+          continue;
+        }
+
+        ctx!.lineCap = 'round';
+        const lw = star.r * (0.7 + depth * 2.8);
+        if (len > 26) {
+          const trail = ctx!.createLinearGradient(psx, psy, sx, sy);
+          trail.addColorStop(0, 'rgba(0, 0, 0, 0)');
+          trail.addColorStop(0.55, color);
+          trail.addColorStop(1, color);
+          ctx!.strokeStyle = trail;
         } else {
           ctx!.strokeStyle = color;
-          ctx!.lineWidth = Math.max(1, star.r * (1 + rush * 1.4));
-          ctx!.lineCap = 'round';
-          ctx!.beginPath();
-          for (let i = 5; i >= 0; i -= 1) {
-            const u = i / 5;
-            const trailAng = star.ang - spin * 2.4 * u;
-            const trailDist = Math.max(0, star.dist - stretch * u);
-            const tx = cx + Math.cos(trailAng) * trailDist;
-            const ty = cy + Math.sin(trailAng) * trailDist;
-            if (i === 5) ctx!.moveTo(tx, ty);
-            else ctx!.lineTo(tx, ty);
-          }
-          ctx!.stroke();
         }
+        ctx!.lineWidth = Math.min(4, lw);
+        ctx!.beginPath();
+        ctx!.moveTo(psx, psy);
+        ctx!.lineTo(sx, sy);
+        ctx!.stroke();
       }
 
-      for (const logo of logos) {
-        logo.dist += (0.22 + logo.dist * 0.01) * (0.14 + rush * 10.2) * dt;
-        logo.ang += spin;
-        if (logo.dist > reach) {
-          logo.ang = Math.random() * Math.PI * 2;
-          logo.dist = 8 + Math.random() * 24;
-          logo.paths = pickLogoPaths();
-        }
-        const x = cx + Math.cos(logo.ang) * logo.dist;
-        const y = cy + Math.sin(logo.ang) * logo.dist;
-        const scale = (logo.size / 24) * (1 + rush * 1.8);
-        const alpha = Math.min(0.55, logo.a + rush * 0.2);
-        ctx!.save();
-        ctx!.translate(x, y);
-        ctx!.rotate(logo.ang + Math.PI / 2);
-        ctx!.scale(scale, scale);
-        ctx!.translate(-12, -12);
-        ctx!.fillStyle = logo.gold
-          ? `rgba(196, 165, 116, ${alpha})`
-          : `rgba(240, 237, 232, ${alpha})`;
-        for (const path of logo.paths) ctx!.fill(path);
-        ctx!.restore();
-      }
-
-      if (t > 0.88) {
-        const blast = (t - 0.88) / 0.12;
-        const maxR = Math.hypot(w, h) * 0.62;
-        const core = ctx!.createRadialGradient(cx, cy, 0, cx, cy, 40 + blast * 180);
-        core.addColorStop(0, `rgba(240, 237, 232, ${0.95 * (1 - blast * 0.35)})`);
-        core.addColorStop(0.45, `rgba(240, 237, 232, ${0.28 * (1 - blast)})`);
+      if (s > 0.2) {
+        const glowR = 16 + s * 52;
+        const core = ctx!.createRadialGradient(cx, cy, 0, cx, cy, glowR);
+        core.addColorStop(0, `rgba(240, 237, 232, ${0.07 + s * 0.12})`);
+        core.addColorStop(0.55, `rgba(240, 237, 232, ${0.03 + s * 0.04})`);
         core.addColorStop(1, 'rgba(0, 0, 0, 0)');
         ctx!.fillStyle = core;
         ctx!.fillRect(0, 0, w, h);
-
-        ctx!.strokeStyle = `rgba(240, 237, 232, ${0.85 * (1 - blast)})`;
-        ctx!.lineWidth = 2 + blast * 10;
-        ctx!.beginPath();
-        ctx!.arc(cx, cy, 18 + blast * maxR, 0, Math.PI * 2);
-        ctx!.stroke();
-
-        ctx!.strokeStyle = `rgba(196, 165, 116, ${0.55 * (1 - blast)})`;
-        ctx!.lineWidth = 1.4;
-        ctx!.beginPath();
-        ctx!.arc(cx, cy, 8 + blast * maxR * 0.72, 0, Math.PI * 2);
-        ctx!.stroke();
       }
     }
 
