@@ -35,8 +35,6 @@ export default function Hero() {
       >
         <span>{PERSON.title}</span>
         <span className={styles.dot} aria-hidden>·</span>
-        <span>{PERSON.location}</span>
-        <span className={styles.dot} aria-hidden>·</span>
         <span className={styles.avail}>
           <span className={styles.availDot} aria-hidden />
           {PERSON.availability}

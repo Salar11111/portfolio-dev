@@ -28,7 +28,7 @@ export default function About() {
           <div className={styles.detail}>
             <ClipReveal delay={80} direction="up" className={styles.followWrap}>
               <p className={styles.follow}>
-                Based in Gujrat, Pakistan. I design and ship full applications, from the interface through the API to the database. I care about the boundary between what a user can see and what the server lets them do.
+                I design and ship full applications, from the interface through the API to the database. I care about the boundary between what a user can see and what the server lets them do.
               </p>
               <p className={styles.course}>
                 {COURSE.role} at {COURSE.place}. {COURSE.line}

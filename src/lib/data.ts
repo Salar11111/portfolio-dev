@@ -4,7 +4,7 @@ export const PERSON = {
   title: 'Full-stack developer',
   location: 'Gujrat, Pakistan',
   hero: 'I build role-based web apps and dashboards with Next.js, TypeScript, and the MERN stack.',
-  bio: 'Based in Gujrat, Pakistan. I design and ship full applications, from the interface through the API to the database.',
+  bio: 'I design and ship full applications, from the interface through the API to the database.',
   bio2: 'Most of the work is management portals and role-based systems: four-role school and hospital apps, practice dashboards, and workspace-scoped permissions. I care about the boundary between what a user can see and what the server lets them do.',
   email: 'muhammadabubakarsalar@gmail.com',
   mailto: 'mailto:muhammadabubakarsalar@gmail.com',
@@ -221,7 +221,7 @@ export const FACTS: Fact[] = [
 
 export const COURSE = {
   role: 'MERN Stack, Web Designer & Developer',
-  place: 'ITT Hub, Gujrat',
+  place: 'ITT Hub',
   line: 'Finished the MERN stack course and kept shipping full-stack projects with public code on GitHub.',
 };
 
