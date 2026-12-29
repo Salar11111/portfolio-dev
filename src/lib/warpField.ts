@@ -36,7 +36,7 @@ export function createWarpField(
     alpha: true,
     antialias: false,
     premultipliedAlpha: false,
-    preserveDrawingBuffer: true,
+    preserveDrawingBuffer: false,
   });
   if (!gl) return null;
 
@@ -119,7 +119,7 @@ export function createWarpField(
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, atlas);
 
   const buffer = gl.createBuffer();
-  const data = new Float32Array(8000 * 6 * STRIDE);
+  const data = new Float32Array(2400 * 6 * STRIDE);
   const aPos = gl.getAttribLocation(program, 'a_pos');
   const aUv = gl.getAttribLocation(program, 'a_uv');
   const aAlpha = gl.getAttribLocation(program, 'a_alpha');

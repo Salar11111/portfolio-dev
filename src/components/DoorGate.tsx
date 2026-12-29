@@ -61,6 +61,7 @@ export default function DoorGate() {
     <div
       className={`${styles.gate} ${phase === 'opening' ? styles.opening : ''} ${phase === 'jumping' ? styles.jumping : ''} ${armed ? styles.armed : ''}`}
     >
+      <div className={styles.slit} aria-hidden />
       <div className={styles.stage}>
         <div className={styles.seamCenter} aria-hidden />
         <DoorLeaf side="left" />

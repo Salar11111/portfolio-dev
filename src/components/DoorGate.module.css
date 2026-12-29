@@ -24,22 +24,64 @@
   pointer-events: none;
 }
 
+/* Gold light through the center seam, widening as the vortex opens behind it. */
+.slit {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  z-index: 0;
+  width: 2px;
+  transform: translateX(-50%);
+  opacity: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(232, 200, 140, 0.55) 18%,
+    #F6EBD4 50%,
+    rgba(232, 200, 140, 0.55) 82%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 28px 4px rgba(196, 165, 116, 0.45),
+    0 0 90px 18px rgba(196, 165, 116, 0.18);
+  pointer-events: none;
+}
+
+.opening .slit {
+  animation: slitOpen 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.jumping .slit {
+  animation: slitBurst 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes slitOpen {
+  0%   { opacity: 0; width: 2px; }
+  45%  { opacity: 0.35; width: 3px; }
+  100% { opacity: 0.95; width: 18px; }
+}
+
+@keyframes slitBurst {
+  from { opacity: 0.95; width: 18px; }
+  to   { opacity: 0; width: 42vw; }
+}
+
 .stage {
   position: absolute;
   inset: 0;
   z-index: 1;
   perspective: 1800px;
   pointer-events: auto;
-  transition: opacity 0.45s 1.05s ease;
-}
-
-.opening .stage {
-  opacity: 0;
 }
 
 .jumping .stage {
-  opacity: 0;
-  transition: none;
+  animation: stageZoom 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes stageZoom {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(1.65); }
 }
 
 .jumping .hint,
@@ -85,8 +127,10 @@
   pointer-events: none;
 }
 
-.opening .left { transform: rotateY(-82deg); }
-.opening .right { transform: rotateY(82deg); }
+.opening .left,
+.jumping .left { transform: rotateY(-82deg); }
+.opening .right,
+.jumping .right { transform: rotateY(82deg); }
 
 /* Cast-gold / bronze rails built into each leaf */
 .topRail,
@@ -222,7 +266,8 @@
   border-right: 1px solid var(--edge);
   transition: opacity 0.28s ease;
 }
-.opening .seamCenter { opacity: 0; }
+.opening .seamCenter,
+.jumping .seamCenter { opacity: 0; }
 
 .seamCenter::after {
   content: '';
@@ -415,8 +460,14 @@
 @media (prefers-reduced-motion: reduce) {
   .leaf,
   .stage,
-  .opening .leaf {
+  .slit,
+  .opening .leaf,
+  .jumping .leaf,
+  .opening .slit,
+  .jumping .stage,
+  .jumping .slit {
     animation: none;
     transition: none;
   }
+  .jumping .stage { opacity: 0; }
 }

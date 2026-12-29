@@ -184,7 +184,6 @@ export default function Starfield() {
     let warping = false;
     let jumpStart = 0;
     let lastWarpNow = 0;
-    let cruiseStars = 0;
     let warpLogos = 0;
     const warpField = createWarpField(paperSprites, goldSprites);
     if (warpField) {
@@ -226,15 +225,7 @@ export default function Starfield() {
       ctx!.imageSmoothingEnabled = true;
       jumpStart = performance.now();
       lastWarpNow = jumpStart;
-      cruiseStars = stars.length;
-      const filled = Math.min(2800, Math.round((w * h) / 700));
-      while (stars.length < filled) {
-        const star = makeStar(w, h, true);
-        star.gold = Math.random() < 0.42;
-        star.bit = null;
-        stars.push(star);
-      }
-      warpLogos = Math.min(3600, Math.max(2200, Math.round((w * h) / 560)));
+      warpLogos = Math.min(1500, Math.max(700, Math.round((w * h) / 1100)));
       warpField?.resize(w, h);
       warpField?.begin();
       while (logos.length < warpLogos) {
@@ -244,7 +235,6 @@ export default function Starfield() {
         logo.a = 0.72 + Math.random() * 0.26;
         logos.push(logo);
       }
-      stars.forEach((star, index) => seedWarpMark(star, index));
       logos.forEach((logo, index) => seedWarpMark(logo, index));
     }
 
@@ -265,48 +255,18 @@ export default function Starfield() {
       lastWarpNow = now;
       const t = Math.min(1, (now - jumpStart) / SPACE_JUMP_MS);
       const rush = t * t * t;
-      const reach = Math.hypot(w, h) * 0.44;
-      const warpStars = Math.max(cruiseStars, Math.min(2800, Math.round((w * h) / 700)));
-      const targetStars = warpStars;
-      while (stars.length < targetStars) {
-        const star = makeStar(w, h, true);
-        star.gold = Math.random() < 0.42;
-        seedSpiral(star, stars.length, true);
-        stars.push(star);
-      }
-      const targetLogos = Math.min(4000, warpLogos + Math.round(rush * 280));
-      while (logos.length < targetLogos) {
-        const logo = spawnLogo(w, h, true);
-        logo.gold = Math.random() < 0.58;
-        logo.size = 10 + Math.random() * 6;
-        logo.a = 0.7 + Math.random() * 0.28;
-        seedWarpMark(logo, logos.length);
-        logos.push(logo);
-      }
+      const aperture = 1 - Math.pow(1 - t, 3);
+      // Start as a narrow slit at the door seam, then expand to fill the screen.
+      const reach = Math.hypot(w, h) * 0.52 * (0.05 + 0.95 * aperture);
+      const slit = Math.max(0, 1 - t / 0.22);
 
       ctx!.fillStyle = '#000';
       ctx!.fillRect(0, 0, w, h);
 
-      const turn = (0.006 + rush * 0.055) * dt * THETA_MAX;
-      const starDraws: { x: number; y: number; size: number; alpha: number; gold: boolean }[] = [];
+      const turn = (0.006 + rush * 0.075) * dt * THETA_MAX;
       const logoDraws: { x: number; y: number; size: number; alpha: number; gold: boolean; sprite: number }[] = [];
 
-      for (const star of stars) {
-        star.theta += turn * star.pace;
-        if (star.theta > THETA_MAX) seedWarpMark(star, star.arm);
-        const pose = spiralPose(star.theta, star.arm, star.lane, star.scatter, cx, cy, reach);
-        const head = Math.min(1, pose.rad / 80);
-        const alpha = Math.min(0.92, (star.a + rush * 0.22) * (0.35 + head * 0.65));
-        const size = Math.max(1.4, star.r * (1.3 + rush * 0.5));
-        if (warpField) {
-          starDraws.push({ x: pose.x, y: pose.y, size, alpha, gold: star.gold });
-        } else {
-          const rgb = star.gold ? '196, 165, 116' : '240, 237, 232';
-          ctx!.fillStyle = `rgba(${rgb}, ${alpha})`;
-          ctx!.fillRect(pose.x, pose.y, size, size);
-        }
-      }
-
+      // No star points in the vortex: the logos are the particles.
       for (const logo of logos) {
         logo.theta += turn * logo.pace * 0.9;
         if (logo.theta > THETA_MAX) {
@@ -316,28 +276,31 @@ export default function Starfield() {
           logo.sprite = picked.sprite;
         }
         const pose = spiralPose(logo.theta, logo.arm, logo.lane, logo.scatter, cx, cy, reach);
-        if (pose.x < -16 || pose.x > w + 16 || pose.y < -16 || pose.y > h + 16) continue;
+        const x = cx + (pose.x - cx) * (1 - slit * 0.9);
+        if (x < -24 || x > w + 24 || pose.y < -24 || pose.y > h + 24) continue;
         const near = Math.min(1, pose.rad / reach);
-        const draw = Math.max(7, logo.size * (0.86 + near * 0.22));
-        const alpha = Math.min(1, logo.a * (0.84 + near * 0.16));
+        const eye = Math.min(1, pose.rad / (24 + 36 * aperture));
+        const size = Math.max(7, logo.size * (0.55 + near * 1.25) * (0.65 + aperture * 0.35));
+        const alpha = Math.min(1, logo.a * (0.35 + near * 0.65) * eye * Math.min(1, t * 5));
         if (warpField) {
-          logoDraws.push({ x: pose.x, y: pose.y, size: draw, alpha, gold: logo.gold, sprite: logo.sprite });
+          logoDraws.push({ x, y: pose.y, size, alpha, gold: logo.gold, sprite: logo.sprite });
         } else {
           const sprite = (logo.gold ? goldSprites : paperSprites)[logo.sprite];
           ctx!.globalAlpha = alpha;
-          if (sprite) ctx!.drawImage(sprite, pose.x - draw / 2, pose.y - draw / 2, draw, draw);
+          if (sprite) ctx!.drawImage(sprite, x - size / 2, pose.y - size / 2, size, size);
         }
       }
       ctx!.globalAlpha = 1;
-      warpField?.draw(w, h, starDraws, logoDraws);
+      warpField?.draw(w, h, [], logoDraws);
 
-      const core = ctx!.createRadialGradient(cx, cy, 0, cx, cy, 46);
-      core.addColorStop(0, 'rgba(240, 237, 232, 0.42)');
+      const coreRadius = 46 + 44 * aperture;
+      const core = ctx!.createRadialGradient(cx, cy, 0, cx, cy, coreRadius);
+      core.addColorStop(0, 'rgba(196, 165, 116, 0.42)');
       core.addColorStop(0.45, 'rgba(196, 165, 116, 0.16)');
       core.addColorStop(1, 'rgba(0, 0, 0, 0)');
       ctx!.fillStyle = core;
       ctx!.beginPath();
-      ctx!.arc(cx, cy, 46, 0, Math.PI * 2);
+      ctx!.arc(cx, cy, coreRadius, 0, Math.PI * 2);
       ctx!.fill();
     }
 
